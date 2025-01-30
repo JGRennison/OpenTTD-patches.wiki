@@ -68,6 +68,7 @@ Trains may have a lower effective deceleration and so a longer braking distance 
 Braking distance are quadratic in distance with respect to speed, i.e. a train travelling twice as fast has a braking distance 4 times as long.
 
 A table of minimum braking distance for a selection of speeds, on the flat, can be found below.  
+This table uses the default acceleration/braking scaling factor setting of 100%.  
 Note that these are braking distances used for speed management and reservation distance calculations, and so are slightly conservative with respect to the absolute minimum values for the purposes of defensive driving.
 
 | Speed (km/h)  | Railway distance (tiles) | Monorail distance (tiles) | Maglev distance (tiles) |
@@ -79,6 +80,16 @@ Note that these are braking distances used for speed management and reservation 
 |           300 |                     23.4 |                      16.7 |                    13.0 |
 |           400 |                     41.7 |                      29.8 |                    23.1 |
 
+<details>
+  <summary>Braking distance calculations</summary>
+
+  The above table is calculated using the formula below:
+
+  `distance = speed^2 / ((scale_setting / 100) * type_factor * 32)`
+
+  Where `distance` is in tiles, `speed` is in km/h and `type_factor` is 120 for railway, 168 for monorail and 216 for maglev.
+
+</details>
 
 ### Track layout/signalling changes
 
